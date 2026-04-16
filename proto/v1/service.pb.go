@@ -76,8 +76,9 @@ func (x *PaymentRequest) GetAmount() int64 {
 
 type PaymentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // Authorized или Declined
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // "Authorized", "Declined", "Failed"
 	TransactionId string                 `protobuf:"bytes,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -126,27 +127,34 @@ func (x *PaymentResponse) GetTransactionId() string {
 	return ""
 }
 
-type OrderRequest struct {
+func (x *PaymentResponse) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+type ListPaymentsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	OrderId       string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // "Authorized" "Declined"
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OrderRequest) Reset() {
-	*x = OrderRequest{}
+func (x *ListPaymentsRequest) Reset() {
+	*x = ListPaymentsRequest{}
 	mi := &file_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OrderRequest) String() string {
+func (x *ListPaymentsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OrderRequest) ProtoMessage() {}
+func (*ListPaymentsRequest) ProtoMessage() {}
 
-func (x *OrderRequest) ProtoReflect() protoreflect.Message {
+func (x *ListPaymentsRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -158,14 +166,102 @@ func (x *OrderRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OrderRequest.ProtoReflect.Descriptor instead.
-func (*OrderRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListPaymentsRequest.ProtoReflect.Descriptor instead.
+func (*ListPaymentsRequest) Descriptor() ([]byte, []int) {
 	return file_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *OrderRequest) GetOrderId() string {
+func (x *ListPaymentsRequest) GetStatus() string {
 	if x != nil {
-		return x.OrderId
+		return x.Status
+	}
+	return ""
+}
+
+type ListPaymentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Payments      []*PaymentResponse     `protobuf:"bytes,1,rep,name=payments,proto3" json:"payments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPaymentsResponse) Reset() {
+	*x = ListPaymentsResponse{}
+	mi := &file_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentsResponse) ProtoMessage() {}
+
+func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentsResponse.ProtoReflect.Descriptor instead.
+func (*ListPaymentsResponse) Descriptor() ([]byte, []int) {
+	return file_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListPaymentsResponse) GetPayments() []*PaymentResponse {
+	if x != nil {
+		return x.Payments
+	}
+	return nil
+}
+
+type OrderSubscribeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CustomerId    string                 `protobuf:"bytes,1,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderSubscribeRequest) Reset() {
+	*x = OrderSubscribeRequest{}
+	mi := &file_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderSubscribeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderSubscribeRequest) ProtoMessage() {}
+
+func (x *OrderSubscribeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderSubscribeRequest.ProtoReflect.Descriptor instead.
+func (*OrderSubscribeRequest) Descriptor() ([]byte, []int) {
+	return file_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *OrderSubscribeRequest) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
 	}
 	return ""
 }
@@ -173,7 +269,7 @@ func (x *OrderRequest) GetOrderId() string {
 type OrderStatusUpdate struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OrderId       string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"` // Pending, Paid, Failed, Cancelled
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -181,7 +277,7 @@ type OrderStatusUpdate struct {
 
 func (x *OrderStatusUpdate) Reset() {
 	*x = OrderStatusUpdate{}
-	mi := &file_service_proto_msgTypes[3]
+	mi := &file_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -193,7 +289,7 @@ func (x *OrderStatusUpdate) String() string {
 func (*OrderStatusUpdate) ProtoMessage() {}
 
 func (x *OrderStatusUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_service_proto_msgTypes[3]
+	mi := &file_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -206,7 +302,7 @@ func (x *OrderStatusUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderStatusUpdate.ProtoReflect.Descriptor instead.
 func (*OrderStatusUpdate) Descriptor() ([]byte, []int) {
-	return file_service_proto_rawDescGZIP(), []int{3}
+	return file_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *OrderStatusUpdate) GetOrderId() string {
@@ -234,24 +330,32 @@ var File_service_proto protoreflect.FileDescriptor
 
 const file_service_proto_rawDesc = "" +
 	"\n" +
-	"\rservice.proto\x12\x06api.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"C\n" +
+	"\rservice.proto\x12\bproto.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"C\n" +
 	"\x0ePaymentRequest\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12\x16\n" +
-	"\x06amount\x18\x02 \x01(\x03R\x06amount\"P\n" +
+	"\x06amount\x18\x02 \x01(\x03R\x06amount\"\x8b\x01\n" +
 	"\x0fPaymentResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12%\n" +
-	"\x0etransaction_id\x18\x02 \x01(\tR\rtransactionId\")\n" +
-	"\fOrderRequest\x12\x19\n" +
-	"\border_id\x18\x01 \x01(\tR\aorderId\"\x81\x01\n" +
+	"\x0etransaction_id\x18\x02 \x01(\tR\rtransactionId\x129\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"-\n" +
+	"\x13ListPaymentsRequest\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\"M\n" +
+	"\x14ListPaymentsResponse\x125\n" +
+	"\bpayments\x18\x01 \x03(\v2\x19.proto.v1.PaymentResponseR\bpayments\"8\n" +
+	"\x15OrderSubscribeRequest\x12\x1f\n" +
+	"\vcustomer_id\x18\x01 \x01(\tR\n" +
+	"customerId\"\x81\x01\n" +
 	"\x11OrderStatusUpdate\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x129\n" +
 	"\n" +
-	"updated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt2S\n" +
-	"\x0ePaymentService\x12A\n" +
-	"\x0eProcessPayment\x12\x16.api.v1.PaymentRequest\x1a\x17.api.v1.PaymentResponse2\\\n" +
-	"\fOrderService\x12L\n" +
-	"\x17SubscribeToOrderUpdates\x12\x14.api.v1.OrderRequest\x1a\x19.api.v1.OrderStatusUpdate0\x01B-Z+github.com/netizenda/AP2_Generated/proto/v1b\x06proto3"
+	"updated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt2\xa6\x01\n" +
+	"\x0ePaymentService\x12E\n" +
+	"\x0eProcessPayment\x12\x18.proto.v1.PaymentRequest\x1a\x19.proto.v1.PaymentResponse\x12M\n" +
+	"\fListPayments\x12\x1d.proto.v1.ListPaymentsRequest\x1a\x1e.proto.v1.ListPaymentsResponse2i\n" +
+	"\fOrderService\x12Y\n" +
+	"\x17SubscribeToOrderUpdates\x12\x1f.proto.v1.OrderSubscribeRequest\x1a\x1b.proto.v1.OrderStatusUpdate0\x01B-Z+github.com/netizenda/AP2_Generated/proto/v1b\x06proto3"
 
 var (
 	file_service_proto_rawDescOnce sync.Once
@@ -265,25 +369,31 @@ func file_service_proto_rawDescGZIP() []byte {
 	return file_service_proto_rawDescData
 }
 
-var file_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_service_proto_goTypes = []any{
-	(*PaymentRequest)(nil),        // 0: api.v1.PaymentRequest
-	(*PaymentResponse)(nil),       // 1: api.v1.PaymentResponse
-	(*OrderRequest)(nil),          // 2: api.v1.OrderRequest
-	(*OrderStatusUpdate)(nil),     // 3: api.v1.OrderStatusUpdate
-	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*PaymentRequest)(nil),        // 0: proto.v1.PaymentRequest
+	(*PaymentResponse)(nil),       // 1: proto.v1.PaymentResponse
+	(*ListPaymentsRequest)(nil),   // 2: proto.v1.ListPaymentsRequest
+	(*ListPaymentsResponse)(nil),  // 3: proto.v1.ListPaymentsResponse
+	(*OrderSubscribeRequest)(nil), // 4: proto.v1.OrderSubscribeRequest
+	(*OrderStatusUpdate)(nil),     // 5: proto.v1.OrderStatusUpdate
+	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
 }
 var file_service_proto_depIdxs = []int32{
-	4, // 0: api.v1.OrderStatusUpdate.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 1: api.v1.PaymentService.ProcessPayment:input_type -> api.v1.PaymentRequest
-	2, // 2: api.v1.OrderService.SubscribeToOrderUpdates:input_type -> api.v1.OrderRequest
-	1, // 3: api.v1.PaymentService.ProcessPayment:output_type -> api.v1.PaymentResponse
-	3, // 4: api.v1.OrderService.SubscribeToOrderUpdates:output_type -> api.v1.OrderStatusUpdate
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	6, // 0: proto.v1.PaymentResponse.created_at:type_name -> google.protobuf.Timestamp
+	1, // 1: proto.v1.ListPaymentsResponse.payments:type_name -> proto.v1.PaymentResponse
+	6, // 2: proto.v1.OrderStatusUpdate.updated_at:type_name -> google.protobuf.Timestamp
+	0, // 3: proto.v1.PaymentService.ProcessPayment:input_type -> proto.v1.PaymentRequest
+	2, // 4: proto.v1.PaymentService.ListPayments:input_type -> proto.v1.ListPaymentsRequest
+	4, // 5: proto.v1.OrderService.SubscribeToOrderUpdates:input_type -> proto.v1.OrderSubscribeRequest
+	1, // 6: proto.v1.PaymentService.ProcessPayment:output_type -> proto.v1.PaymentResponse
+	3, // 7: proto.v1.PaymentService.ListPayments:output_type -> proto.v1.ListPaymentsResponse
+	5, // 8: proto.v1.OrderService.SubscribeToOrderUpdates:output_type -> proto.v1.OrderStatusUpdate
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_service_proto_init() }
@@ -297,7 +407,7 @@ func file_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_service_proto_rawDesc), len(file_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
